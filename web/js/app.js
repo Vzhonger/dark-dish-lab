@@ -153,6 +153,19 @@
       '<div>地域 <b>' + v.regions.length + '</b> 个 · 时代 <b>' + v.eras.length + '</b> 个</div>' +
       '<div>质地 <b>' + v.textures + '</b> 类</div>' +
       (v.flags.length ? '<div class="warn">' + esc(v.flags.join(' / ')) + '</div>' : '');
+    const box = $('benchSenses');
+    if (!state.picked.length) {
+      box.className = 'bench-senses is-empty';
+      box.innerHTML = '<div class="bs-head">实时感官 <span>加料后立刻写出</span></div>' +
+        sensesBlock({ sight: '锅还空着，看不见颜色，也闻不到气味。',
+          taste: '先往锅里加点东西，这里会告诉你它尝起来大概是什么样。',
+          smell: '没有气味——至少现在还没有。' });
+    } else {
+      const s = E.sensory(state.picked, state.seed, v);
+      box.className = 'bench-senses';
+      box.innerHTML = '<div class="bs-head">实时感官 <span>随加料即时变化 · 封盒后有完整报告</span></div>' +
+        sensesBlock(s);
+    }
   }
   function culpritOf(list) {
     if (!list.length) return null;
