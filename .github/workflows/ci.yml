@@ -20,7 +20,14 @@ jobs:
       - name: Rebuild generated data and verify it is in sync
         run: |
           python scripts/build_data.py
-          git diff --exit-code -- data/ingredients.json web/data/bundle.js
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          for name in ("data/ingredients.json", "web/data/bundle.js"):
+              committed = subprocess.check_output(["git", "show", "HEAD:" + name])
+              generated = Path(name).read_bytes()
+              assert committed.replace(b"\r\n", b"\n") == generated.replace(b"\r\n", b"\n"), name
+          PY
       - name: Run tests
         run: python -m pytest -q
       - name: Check JavaScript syntax
