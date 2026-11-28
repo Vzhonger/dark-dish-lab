@@ -8,7 +8,7 @@ authors:
 version: 0.2.0
 date-released: 2026-11-28
 license: MIT
-repository-code: https://github.com/CHANGE_ME/dark-dish-lab
+repository-code: https://github.com/Vzhonger/dark-dish-lab
 abstract: 生成式风味沙盒与叙事盲盒：315 种古今中外食材调料、8 个时代卡池、规则引擎与可选本地 AI 旁观者。
 keywords:
   - generative flavor sandbox
