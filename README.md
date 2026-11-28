@@ -1,5 +1,7 @@
 # 黑暗食验室 · The Dark Dish Lab
 
+**[在线试玩](https://Vzhonger.github.io/dark-dish-lab/)** — 无需安装，打开浏览器就能摇盲盒、乱炖、封盒鉴定。
+
 > 生成式风味沙盒 + 叙事盲盒：把古今中外的食材扔进同一口锅，看规则引擎如何解释这场"事故"。  
 > **315 种食材与调料 · 8 个时代卡池 · 5 位性格各异的旁观者。**
 
@@ -42,7 +44,7 @@ python -m darklab reverse "甜得像蛋糕的番茄汤" --seed 7
 
 ```text
 data/       食材 CSV、卡池、短说明与构建脚本
-web/        纯静态网页版，可直接部署 GitHub Pages
+web/        纯静态网页版（根目录 index.html 跳转至此，Pages 选 / (root) 即可）
 darklab/    Python 规则引擎与 CLI
 tests/      单元测试
 docs/       设计快照与角色设定
