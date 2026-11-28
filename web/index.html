@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑暗食验室 · 生成式风味沙盒</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">◈</div>
+    <div><h1>黑暗食验室</h1><div class="sub">古今中外的食材，在一间深夜实验室里重新认识彼此</div></div>
+  </div>
+  <div class="badge" id="dataBadge">食材库加载中…</div>
+</header>
+
+<nav class="tabs" aria-label="玩法切换">
+  <button class="tab on" data-tab="blind"><span>01</span>卡池盲盒</button>
+  <button class="tab" data-tab="free"><span>02</span>自由炼成</button>
+  <button class="tab" data-tab="reverse"><span>03</span>案件逆转</button>
+</nav>
+
+<section class="panel on" id="p-blind">
+  <div class="section-intro">
+    <h2>卡池盲盒</h2>
+    <p>选一个时空的橱柜，摇出一份档案。先看食材和做法，再读感官报告，最后才翻到失控点。</p>
+  </div>
+  <div class="grid4" id="pools"></div>
+  <div class="row controls">
+    <button class="act" id="shake">摇一摇</button>
+    <button class="ghost" id="reseed">换个种子</button>
+    <span class="legend">当前种子 <b id="seedLabel"></b></span>
+  </div>
+  <div class="box card" id="blindResult" style="display:none"></div>
+</section>
+
+<section class="panel" id="p-free">
+  <div class="section-intro">
+    <h2>自由炼成</h2>
+    <p>不限种类、不限数量地往锅里加。封盒之后，五位评审会自己开口——你只管看。</p>
+  </div>
+  <div class="lab">
+    <div class="card lib">
+      <h4>食材与调料库</h4>
+      <input class="search" id="search" placeholder="搜名字、英文名、产地或标签，如：发酵 / 西非 / 香料">
+      <div class="filters" id="filters"></div>
+      <div class="filters region" id="regions"></div>
+      <div class="filters" id="eras"></div>
+      <div class="count" id="ingCount"></div>
+      <div class="inglist" id="inglist"></div>
+      <div class="row"><button class="ghost" id="randomIng">随机来一味</button></div>
+    </div>
+    <div class="card bench">
+      <h4>料理台 <span class="legend">点食材加入，点标签移除</span></h4>
+      <div class="picked" id="picked"></div>
+      <div class="radarwrap">
+        <svg class="radar" viewBox="0 0 200 200" id="radar"></svg>
+        <div>
+          <div class="legend" id="benchStats"></div>
+          <div class="swatchbox"><div class="swatch" id="swatch"></div><span>当前色泽</span></div>
+        </div>
+      </div>
+      <div class="row"><button class="act" id="seal">封盒鉴定</button>
+        <button class="ghost" id="clear">倒掉重来</button></div>
+    </div>
+    <div class="card review">
+      <h4>评审席 <span class="legend" id="modeLabel">· 封盒后自动开麦</span></h4>
+      <button class="ghost wide" id="ailocal">本地 AI：关闭（离线文案）</button>
+      <div class="danmaku" id="danmaku"><div class="dm-idle" id="danmakuIdle">五位评审正在待命。<br>封盒后自动开麦。</div></div>
+      <div class="row"><button class="ghost" id="replay">重播吐槽</button></div>
+    </div>
+  </div>
+  <div class="box card" id="verdict"></div>
+</section>
+
+<section class="panel" id="p-reverse">
+  <div class="card case">
+    <h4>案件逆转 · 描述你吃到的东西</h4>
+    <p class="tagline">例如：甜得像蛋糕的番茄汤，里面有虾酱和黑蒜味；或者：冰箱里只剩纳豆、可乐果和辣椒。</p>
+    <textarea id="caseText" placeholder="把诡异的成品描述写在这里……"></textarea>
+    <div class="row"><button class="act" id="solve">开始破案</button></div>
+    <div id="caseResult" class="result"></div>
+  </div>
+</section>
+
+<div class="foot">《黑暗食验室》· 代码 MIT，数据 CC0（项目自写，未使用 RecipeNLG）。风味分数为娱乐模拟，请勿真的食用未知组合；过敏、酒精、需熟制、不可食用项会明确标出。本地 AI 需自行安装 Ollama，网页默认离线可用。</div>
+</div>
+
+<script src="data/bundle.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/personas.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

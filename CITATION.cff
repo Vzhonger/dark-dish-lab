@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: 黑暗食验室 (The Dark Dish Lab)
+message: 如果本项目对你的研究或创作有帮助，请引用本仓库。
+type: software
+authors:
+  - family-names: Dark Dish Lab
+    name: Dark Dish Lab contributors
+version: 0.2.0
+date-released: 2026-11-28
+license: MIT
+repository-code: https://github.com/CHANGE_ME/dark-dish-lab
+abstract: 生成式风味沙盒与叙事盲盒：315 种古今中外食材调料、8 个时代卡池、规则引擎与可选本地 AI 旁观者。
+keywords:
+  - generative flavor sandbox
+  - recipe
+  - game
+  - Chinese
