@@ -163,6 +163,17 @@ button.wide{width:100%}
 .swatchbox{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:var(--muted)}
 .swatch{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:#eee;
   box-shadow:0 0 18px rgba(255,255,255,.06)}
+
+/* 料理台实时感官档案：加料即写，填满料理台下方空白 */
+.bench-senses{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;
+  display:flex;flex-direction:column;gap:10px}
+.bench-senses .bs-head{font-size:11px;color:var(--neon);letter-spacing:1.2px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bench-senses .bs-head span{color:var(--dim);letter-spacing:0;font-size:10px}
+.bench-senses .sense{background:rgba(8,13,20,.5)}
+.bench-senses.is-empty .bs-head{color:var(--dim)}
+.bench-senses.is-empty .sense{opacity:.45}
+.bench-senses .sense p{font-size:11.5px;line-height:1.65}
 select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;
   background:rgba(8,13,20,.8);color:var(--ink);font-size:13px}
 textarea{min-height:120px;resize:vertical}
